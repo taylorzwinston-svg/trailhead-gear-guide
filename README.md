@@ -1,0 +1,20 @@
+# Trailhead Gear Guide
+
+Static affiliate content site (plain HTML + one CSS file, no build step, no JavaScript) for camping and hiking gear, designed for GitHub Pages.
+
+## Contents
+
+- `index.html` - home page with links to all guides
+- `guides/` - four buying guides (camping checklist, tents, coolers, daypacks)
+- `about.html`, `disclosure.html`, `privacy.html`, `contact.html`, `404.html`
+- `assets/style.css` - shared stylesheet
+- `robots.txt`, `sitemap.xml`
+
+All internal links are relative, so the site works from a GitHub Pages project subpath.
+
+## Before publishing
+
+1. **Replace `YOURTAG-20`** in every Amazon link with your real Amazon Associates tracking ID, e.g.:
+   `grep -rl 'YOURTAG-20' . | xargs sed -i 's/YOURTAG-20/your-real-tag-20/g'`
+2. Replace `USERNAME` in `robots.txt` and `sitemap.xml` with your GitHub username (and adjust the repo name if it is not `trailhead-gear-guide`).
+3. Replace `contact@YOUR-DOMAIN` in `contact.html` with a real contact address.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://taylorzwinston-svg.github.io/trailhead-gear-guide/sitemap.xml
