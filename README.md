@@ -14,7 +14,7 @@ All internal links are relative, so the site works from a GitHub Pages project s
 
 ## Before publishing
 
-1. **Replace `YOURTAG-20`** in every Amazon link with your real Amazon Associates tracking ID, e.g.:
-   `grep -rl 'YOURTAG-20' . | xargs sed -i 's/YOURTAG-20/your-real-tag-20/g'`
+1. **Replace `taylorzw-20`** in every Amazon link with your real Amazon Associates tracking ID, e.g.:
+   `grep -rl 'taylorzw-20' . | xargs sed -i 's/taylorzw-20/your-real-tag-20/g'`
 2. Replace `USERNAME` in `robots.txt` and `sitemap.xml` with your GitHub username (and adjust the repo name if it is not `trailhead-gear-guide`).
 3. Replace `contact@YOUR-DOMAIN` in `contact.html` with a real contact address.
