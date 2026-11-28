@@ -5,7 +5,7 @@ Static affiliate content site (plain HTML + one CSS file, no build step, no Java
 ## Contents
 
 - `index.html` - home page with links to all guides
-- `guides/` - four buying guides (camping checklist, tents, coolers, daypacks)
+- `guides/` - eight buying guides (camping checklist, tents, sleeping bags and pads, camp stoves, headlamps and lanterns, hammock camping, coolers, daypacks)
 - `about.html`, `disclosure.html`, `privacy.html`, `contact.html`, `404.html`
 - `assets/style.css` - shared stylesheet
 - `robots.txt`, `sitemap.xml`
