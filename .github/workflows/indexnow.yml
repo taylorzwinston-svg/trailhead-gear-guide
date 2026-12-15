@@ -1,0 +1,31 @@
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
+      - name: Submit changed pages to IndexNow (Bing, Yandex and others)
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -e
+          HOST=trailheadgearguide.com
+          KEY=06205867a215b93bb9551178459c84e5
+          if git cat-file -e "$BEFORE" 2>/dev/null; then
+            FILES=$(git diff --name-only "$BEFORE" HEAD -- '*.html' | grep -v '^googl' | grep -v '^404.html' || true)
+          else
+            FILES=$(git ls-files '*.html' | grep -v '^googl' | grep -v '^404.html')
+          fi
+          URLS=$(for f in $FILES; do [ -f "$f" ] || continue; if [ "$f" = index.html ]; then echo "https://$HOST/"; else echo "https://$HOST/$f"; fi; done)
+          [ -z "$URLS" ] && { echo "No page changes"; exit 0; }
+          echo "$URLS"
+          JSON=$(printf '%s\n' $URLS | python3 -c "import json,sys;print(json.dumps({'host':'$HOST','key':'$KEY','keyLocation':'https://$HOST/$KEY.txt','urlList':[l.strip() for l in sys.stdin if l.strip()]}))")
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$JSON"
